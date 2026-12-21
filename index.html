@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RFDS · 决策实验室</title><link rel="stylesheet" href="lab.css"></head>
+<body><main><header><b><i>◈</i> RFDS</b><a href="https://github.com/ggdgdggshbdydggdhd1-svg/rfds">GitHub ↗</a></header>
+<div class="intro"><small>RIFTBOUND　 /　 DECISION LAB　　01</small><h1>进攻，还是留守？</h1><p>假设对手总会选让你收益最低的回应。你能保住多少？</p></div>
+<nav><button>原始局面</button><button>反制变弱</button><button>两路持平</button><button>反制代价</button></nav>
+<section class="tree"><div class="root"><span>我方决策</span><strong>选择行动</strong></div>
+<div class="branches"><article><div><small>01　/　PUSH</small><h2>进攻</h2></div><div class="leaves"><label>对手放过 <input aria-label="进攻，对手放过" type="number" value="3"></label><label>对手回应 <input aria-label="进攻，对手回应" type="number" value="0"></label></div><output></output></article>
+<article><div><small>02　/　HOLD</small><h2>留守</h2></div><div class="leaves"><label>对手放过 <input aria-label="留守，对手放过" type="number" value="1"></label><label>对手回应 <input aria-label="留守，对手回应" type="number" value="1"></label></div><output></output></article></div></section>
+<p class="note">直接修改四个格子里的收益（−99 至 99 的整数）。金色标记显示各分支的最差回应。</p>
+<section class="summary" aria-live="polite"><div><small>MAXIMIN　/　最大化保底收益</small><h2 id="best"></h2><p id="why"></p></div><button id="download">导出 P08 输入 ↓</button></section>
+<details><summary>如何用 Python 复核？</summary><p>下载并解压 <a href="rfds-source.zip">RFDS 源码包</a>。把导出的 decision.json 放在含有 demo.py 的目录中，在该目录的终端里运行以下命令。</p><pre>python -B -c "import json, demo; print(demo.decide(json.load(open('decision.json'))))"</pre><p>查看 frontier 索引对应的 policies 和 guarantee。双方回应并列时，页面会同时标记两个结果。</p></details>
+<footer>RFDS 3.6 experimental · 本页只演示双行动、双回应的有限树。收益值为教学假设，不代表卡牌实际得分或胜率。非官方项目。</footer>
+</main><script src="lab.js"></script></body></html>

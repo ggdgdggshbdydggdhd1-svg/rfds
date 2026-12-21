@@ -1,5 +1,7 @@
 # RFDS · 符文战场有限决策研究工具
 
+[在线试算 · Interactive demo](https://ggdgdggshbdydggdhd1-svg.github.io/rfds/) · 修改四个收益，比较两条路线的最坏结果，下载 P08 输入。仅演示单世界、两层、单目标 maximin。已用 625 组输入对照 Python 求解器。示例收益由用户设定，无法自动推导完整对局。
+
 An experimental Python toolkit for bounded Riftbound decisions. It evaluates a supplied action tree and returns a replayable certificate. This is an independent fan project.
 
 **3.6 experimental** · Python 3.10+ · 标准库 · 离线
