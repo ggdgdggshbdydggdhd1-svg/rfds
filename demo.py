@@ -1,7 +1,5 @@
 """Two possible replies to each move. No external card data is required."""
-from pathlib import Path
 import sys, json
-sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts/runs/P08"))
 from decide import decide
 
 def problem():

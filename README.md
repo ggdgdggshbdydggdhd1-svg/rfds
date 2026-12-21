@@ -6,7 +6,30 @@ An experimental Python toolkit for bounded Riftbound decisions. It evaluates a s
 
 **3.6 experimental** · Python 3.10+ · 标准库 · 离线
 
-## 30 秒运行
+## Run the solver directly
+
+Clone this repository and run these commands at its root. The demo needs only Python 3.10+. The cross-check also needs Node.js. No archive extraction, external card data or API key is required.
+
+```sh
+python -B demo.py
+python -B test_lab.py
+```
+
+The example chooses **hold**, with a guaranteed score of 1. The test compares the browser and Python solver on all 625 combinations of four payoffs drawn from −2, 0, 1, 2 and 3. It checks ties and guaranteed scores. Both implementations share the same input tree. This measures agreement on a small example, not game strength.
+
+Read [the solver](decide.py), [scoring](scoring.py), [resource scheduling](rfds_resource.py) and [input specification](ABI.md). The root copy uses local imports. The archived snapshot retains its original module layout.
+
+### Proposed next steps
+
+Add examples with indistinguishable observations, document rejected inputs and publish small counterexamples when implementations disagree. Please report discrepancies with a minimal input and the expected choice.
+
+### License scope / 授权范围
+
+The [MIT License](LICENSE) covers the maintainer's original RFDS software, including the Python modules, supporting capability definitions, web demo and tests, and the maintainer's original code inside the source snapshot. Third-party material, card data, game rules, trademarks and reference materials are excluded. No rights in the underlying game are granted.
+
+仅对维护者自有的 RFDS 原创代码及配套程序定义采用 MIT 许可。压缩包内的原创代码同样适用。第三方内容、卡牌数据、游戏规则、商标、参考资料不在授权范围内。
+
+## 完整实验源码包
 
 下载并解压 `rfds-source.zip`，进入含有 demo.py 的文件夹。使用以下命令。
 

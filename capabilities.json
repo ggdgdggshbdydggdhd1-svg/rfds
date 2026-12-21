@@ -1,0 +1,57 @@
+{
+  "id": "RFDS.P06.1",
+  "scope": "S00/2026-10-09/local",
+  "interfaces": {
+    "material": "runs/P02/observation.py validate, observe on runs/P02/fixtures.json template",
+    "timing": "runs/P03/actions.json move/pass, runs/P03/transitions.py step",
+    "score": "runs/P05/scoring.py State, replay with explicit K",
+    "policy": "runs/P05/paths.py Node, Edge, solve under explicit public event support",
+    "limit": "runs/P05/gate1.md applies only to its frozen sample. No benchmark inference."
+  },
+  "model": {
+    "vector": "X=(t,E,H,U,G,C,V). Integer energy E, initially held unique IDs H, unused ready IDs U subset H, static reach G by ID, timely covered threats C and acquired benefit flags V. One owner A. H tracks provenance. Depletion is recorded by removal from U. No refresh, income, power conversion, cross-turn carry or repeated token.",
+    "window": "One-based ordered slots within one budget. At most one initiation per slot, including non-response commitments. Idle advances time. Slots are exogenous opportunities, not a rules cap or priority passes.",
+    "threat": "At most one obligation per battlefield L,R. Pair [release,due] inclusive. An initiation needs a released target and site access for every input. Completion at t+lag <= due with effect true covers that site. Deadlines measure usefulness, not legality. No intervening invalidation or recovery.",
+    "layers": ["held: all source IDs in the initial inventory", "payable: held, all ready and energy sufficient", "legal: payable plus menu timing, released target and reach", "realized: legal, effective, timely and adds coverage or a declared benefit"],
+    "independence": "Maximum number of distinct threats timely served by a single feasible schedule. Also report maximum legal starts. Individually reachable sites need not be jointly serviceable.",
+    "order": "At a common horizon maximize covered set, residual ready IDs, remaining energy and benefit flags componentwise. Strict dominance needs one strict gain. Opportunity cost is the lost components against a named alternative.",
+    "domain": "Closed synthetic offers only. Source IDs are atomic single-use commitments including engine sacrifice. Reach is a menu input. Prefixing an action consumes its slot, all named IDs and its cost even if ineffective. No score conversion of benefit flags."
+  },
+  "base": {
+    "slots": 2, "energy": 2, "held": ["u1","u2"], "ready": ["u1","u2"],
+    "reach": {"u1":"LR","u2":"LR","engine":"R","build":"", "card":"LR"},
+    "threats": {"L":[1,1],"R":[1,2]},
+    "menu": ["left","right"]
+  },
+  "offers": {
+    "left":    {"use":["u1"],"cost":1,"at":[1,2,3],"site":"L"},
+    "right":   {"use":["u2"],"cost":1,"at":[1,2,3],"site":"R"},
+    "flexR":   {"use":["u1"],"cost":1,"at":[1,2,3],"site":"R"},
+    "flexL":   {"use":["u2"],"cost":1,"at":[1,2,3],"site":"L"},
+    "invest":  {"use":["build"],"cost":1,"at":[1],"gain":"built"},
+    "sac":     {"use":["engine"],"cost":0,"at":[1,2,3],"site":"R"},
+    "slow":    {"use":["card"],"cost":1,"at":[1],"site":"L","lag":1},
+    "blocked": {"use":["card"],"cost":1,"at":[1],"site":"L","effect":false},
+    "tradeL":  {"use":["u1"],"cost":0,"at":[1],"site":"L"},
+    "tradeR":  {"use":["u1"],"cost":0,"at":[1],"site":"R"}
+  },
+  "cases": {
+    "W1": {"slots":1},
+    "W2": {},
+    "UNIT": {"menu":["left","flexR"]},
+    "FEE": {"energy":1},
+    "DUE": {"threats":{"L":[1,1],"R":[1,1]}},
+    "MATCH": {"threats":{"L":[1,2],"R":[1,2]},"menu":["left","flexR","flexL"]},
+    "PAY2": {"slots":3,"held":["build","u1","u2"],"ready":["build","u1","u2"],"threats":{"L":[2,2],"R":[2,3]},"menu":["invest","left","right"]},
+    "PAY3": {"like":"PAY2","energy":3},
+    "ENG1": {"energy":1,"held":["u1","u2","engine"],"ready":["u1","u2","engine"],"menu":["left","right","sac"]},
+    "ENG2": {"like":"ENG1","energy":2},
+    "LAG": {"held":["card"],"ready":["card"],"menu":["slow","blocked"]},
+    "RACE": {"slots":1,"energy":0,"held":["u1","u2"],"ready":["u1"],"threats":{"L":[1,1],"R":[1,1]},"menu":["tradeL","tradeR"]}
+  },
+  "race": {
+    "root": "P02 template with A7 B6, u2 exhausted, B Warden u3 on L and fresh clone u4 on R. Both B controlled. No ledger marks.",
+    "support": "A ends now or moves the only ready Scout then both pass. Conditional continuation to B turn with unchanged survivors, no further plays, triggers or extra scoring. Supply B holds of all remaining B fields at beginning, then cleanup. Test both orders. No neutral pass supplied to P03.",
+    "objective": "Avoid B terminal at that cleanup. Open is unresolved for victory."
+  }
+}

@@ -3,12 +3,8 @@ import json
 import sys
 from dataclasses import asdict
 from fractions import Fraction
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / "P05"), str(ROOT)]
 import scoring
-from P06 import resource as schedule
+import rfds_resource as schedule
 
 ABI = "RFDS.P08.1"
 MAX_NODES, MAX_POLICIES, MAX_VISITS = 4096, 1024, 250000
